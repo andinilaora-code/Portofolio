@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Digital Me - Personal Student Portfolio">
+<title>The Digital Me | Student Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== TEMA ===== */
+:root{--bg:#fbf7ff;--surface:#fff;--surface2:#f3eafa;--text:#30213d;--muted:#8d7c99;--purple:#8958ac;--pink:#df9bce;--border:#eddef4;--shadow:0 12px 35px rgba(100,60,120,.09)}
+body.dark{--bg:#17121e;--surface:#241b2d;--surface2:#32243e;--text:#f7effb;--muted:#b8a7c1;--purple:#c28be0;--pink:#e7a6d6;--border:#46344f;--shadow:0 12px 35px rgba(0,0,0,.22)}
+
+/* ===== DASAR ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.container{width:min(1080px,90%);margin:auto}
+.section{padding:65px 0}
+.muted{color:var(--muted);font-size:13px}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#342044,#8958ac,#d99acb);color:#fff;padding:25px;transition:opacity .7s,visibility .7s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro img{width:85px;height:85px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-bottom:20px}
+#intro h1{font:700 clamp(35px,7vw,60px) 'Playfair Display',serif}
+#intro p{margin:15px 0 25px;color:#f4e8fa;max-width:500px}
+.enter-btn{background:#fff;color:#70468f;padding:13px 28px;border:0;border-radius:30px;font-weight:800}
+.enter-btn:hover{transform:translateY(-3px)}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 7%;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:1px}
+.brand img{width:39px;height:39px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--text);font-size:12px;font-weight:600}
+nav a:hover{color:var(--purple)}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:38px;height:38px;border-radius:50%}
+
+/* ===== HERO ===== */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px;padding:85px 0 70px}
+.tag{display:inline-block;background:var(--surface2);color:var(--purple);border-radius:30px;padding:6px 15px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero h1{font:700 clamp(40px,6vw,68px) 'Playfair Display',serif;line-height:1.15;margin:18px 0}
+.gradient{background:linear-gradient(90deg,#8958ac,#df9bce);color:transparent;background-clip:text;-webkit-background-clip:text}
+.hero p{color:var(--muted);max-width:500px}
+.hero-image{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;animation:float 4s ease-in-out infinite;border:8px solid var(--surface);box-shadow:var(--shadow);background:var(--surface2);position:relative;overflow:hidden}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@media(prefers-reduced-motion:reduce){.hero-image{animation:none}}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.slide.active{opacity:1}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;border:0;text-decoration:none;background:var(--purple);color:#fff;padding:11px 20px;border-radius:30px;font-size:13px;font-weight:700;transition:.25s}
+.btn:hover{transform:translateY(-3px);opacity:.9}
+.btn.alt{background:var(--surface);color:var(--purple);border:1px solid var(--border)}
+
+/* ===== JUDUL SECTION & KARTU ===== */
+.section-head{margin-bottom:27px}
+.section-head small{color:var(--pink);font-weight:800;letter-spacing:2px}
+.section-head h2{font:700 35px 'Playfair Display',serif;margin:5px 0}
+.card{padding:25px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.info label{display:block;color:var(--muted);font-size:11px}
+.info span{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+
+/* ===== PENDIDIKAN (timeline) ===== */
+.timeline{position:relative;padding-left:25px}
+.timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--pink)}
+.timeline-item{position:relative;padding:0 0 25px 18px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item:before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--purple);border:3px solid var(--surface)}
+.timeline-item h3{font-size:15px}
+.timeline-item p{font-size:13px;color:var(--muted)}
+.year{font-size:12px;color:var(--purple);font-weight:800}
+
+/* ===== SKILL ===== */
+.skill{margin-bottom:16px}
+.skill:last-child{margin-bottom:0}
+.skill-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px}
+.bar{height:9px;border-radius:9px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width 1.2s ease}
+
+/* ===== LAGU SPOTIFY ===== */
+.music-card{padding:30px;color:#fff;border-radius:25px;background:linear-gradient(135deg,#674185,#a76caf,#d894c5);box-shadow:var(--shadow)}
+.music-card h3{margin-bottom:4px}
+.music-card p{font-size:12px;color:#f6eaf8;margin-bottom:16px}
+.music-card iframe{width:100%;height:152px;border:0;border-radius:14px;display:block}
+.music-empty{background:#ffffff26;border-radius:14px;padding:22px;font-size:13px;text-align:center}
+
+/* ===== MY MEMORIES ===== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.memory{position:relative;overflow:hidden;border-radius:16px;cursor:pointer;background:var(--surface2)}
+.memory img{width:100%;height:230px;object-fit:cover;display:block;transition:.4s}
+.memory:hover img{transform:scale(1.06)}
+.memory span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(transparent,#000a)}
+
+/* ===== FOTO MELAYANG ===== */
+.memory{
+  box-shadow:var(--shadow);
+  animation:floatMemory 4.5s ease-in-out infinite;
+}
+.memory:nth-child(3n+2){animation-duration:5.2s;animation-delay:-1.5s}
+.memory:nth-child(3n+3){animation-duration:4.0s;animation-delay:-3s}
+.memory:hover{animation-play-state:paused}
+
+@keyframes floatMemory{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -14px;rotate:.8deg}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .memory{animation:none}
+}
+
+/* ===== LIGHTBOX ===== */
+#viewer{display:none;position:fixed;inset:0;z-index:80;background:#100b18ed;align-items:center;justify-content:center;padding:20px}
+#viewer.open{display:flex}
+#viewer img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:12px}
+#viewer button{position:absolute;top:20px;right:25px;border:0;background:#fff;color:#30213d;border-radius:50%;width:40px;height:40px;font-size:22px}
+
+/* ===== FOOTER & ANIMASI ===== */
+footer{padding:35px 15px;text-align:center;background:#30213d;color:#f4e6f8;font-size:12px}
+footer h3{font-family:'Playfair Display',serif}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+
+/* ===== HP ===== */
+@media(max-width:760px){
+  header{padding:12px 5%;align-items:flex-start}
+  nav{gap:9px;justify-content:flex-end}
+  nav a{font-size:10px}
+  .hero{grid-template-columns:1fr;padding:55px 0;gap:30px}
+  .hero-image{width:75%;margin:auto}
+  .grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .memory img{height:170px}
+  .section{padding:45px 0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<div id="intro">
+  <div>
+    <img id="welcomeLogo" alt="Logo">
+    <h1>The Digital Me.</h1>
+    <p>A personal space to share my story, academic journey, creativity and dreams.</p>
+    <button class="enter-btn" onclick="enterWebsite()">Explore My World ♡</button>
+  </div>
+</div>
+
+<header>
+  <div class="brand"><img id="logo" alt="Logo"><span>ABOUT ME</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#hobby">Hobby</a>
+    <a href="#music">Music</a>
+    <a href="#memories">Memories</a>
+    <button class="icon-btn" id="themeButton" onclick="toggleTheme()" title="Toggle theme">☾</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="reveal">
+      <span class="tag">✦ RIWAYAT HIDUP</span>
+      <h1>Hello, I'm <span class="gradient" id="heroName"></span></h1>
+      <h3 id="heroRole"></h3>
+      <p id="heroDescription"></p>
+      <div class="actions">
+        <a href="#about" class="btn">Discover More ↗</a>
+        <button class="btn alt" onclick="downloadCV()">Download CV ↓</button>
+      </div>
+    </div>
+    <div id="profileSlider" class="hero-image reveal"></div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section class="section reveal" id="about">
+    <div class="section-head"><small>01 — INTRODUCTION</small><h2>About Me ♡</h2><p class="muted">A little introduction about who I am.</p></div>
+    <div class="card grid" id="aboutList"></div>
+  </section>
+
+  <!-- 02 PENDIDIKAN -->
+  <section class="section reveal" id="education">
+    <div class="section-head"><small>02 — ACADEMIC JOURNEY</small><h2>Education Timeline ✿</h2><p class="muted">Every chapter is part of my growth.</p></div>
+    <div class="card timeline" id="educationList"></div>
+  </section>
+
+  <!-- 03 SKILL -->
+  <section class="section reveal" id="hobby">
+    <div class="section-head"><small>03 — WHAT I DO</small><h2>My Hobby</h2></div>
+    <div class="card" id="skillsList"></div>
+  </section>
+
+  <!-- 04 LAGU FAVORIT (SPOTIFY) -->
+  <section class="section reveal" id="music">
+    <div class="section-head"><small>04 — MY PLAYLIST</small><h2>Favorite Song ♫</h2><p class="muted">A little soundtrack to my everyday life.</p></div>
+    <div class="music-card">
+      <h3>Now playing in my little universe</h3>
+      <p>Lagu favorit saya di Spotify</p>
+      <div id="spotifyBox"></div>
+    </div>
+  </section>
+
+  <!-- 05 MY MEMORIES -->
+  <section class="section reveal" id="memories">
+    <div class="section-head"><small>05 — MEMORIES</small><h2>My Memories ♡</h2><p class="muted">Click a photo to see it in full size.</p></div>
+    <div class="gallery" id="memoryList"></div>
+  </section>
+
+</main>
+
+<div id="viewer" onclick="closeViewer()">
+  <button onclick="closeViewer()">×</button>
+  <img id="viewerImage" alt="Preview">
+</div>
+
+<footer>
+  <h3> PORTOFOLIO </h3>
+  <p>Designed with creativity, ambition &amp; a little bit of magic ♡</p>
+  <p>© 2026 Student Personal Portfolio</p>
+</footer>
+
+<script>
+/* =====================================================
+   ISI DATA KAMU DI SINI SAJA — bagian lain tidak perlu diubah.
+   Setiap daftar boleh ditambah: salin satu baris { ... }, lalu beri koma.
+   ===================================================== */
+const PROFILE = {
+  nama: "Andini Laora Rensyah",
+  role: "Mahasiswa",
+  deskripsi: "Saya adalah orang yang percaya setiap langkah kecil menciptakan masa depan yang indah.",
+  universitas: "Universitas Muhammadiyah Bengkulu",
+  prodi: "Sistem Informasi",
+  semester: "1 (satu)",
+  email: "",
+  lokasi: "",
+
+  foto: ["foto(1).jpeg", "foto 2.jpeg"],   // foto profil: boleh lebih dari 2, berganti otomatis (file di folder yang sama)
+  fotoGanti: 3000,                      // ganti foto setiap berapa milidetik (4000 = 4 detik)
+  logo: "new.jpeg",            // kosongkan untuk logo bawaan "DM"
+
+  // PENDIDIKAN
+  pendidikan: [
+    { tahun: "2026 - Sekarang", nama: "Universitas Muhammadiyah Bengkulu", deskripsi: "Sistem Informasi" },
+    { tahun: "2023 - 2026", nama: "MAN Bengkulu Selatan", deskripsi: "IPA" },
+    { tahun: "2020 - 2023", nama: "MTSN 05 Kaur",  },
+  ],
+
+  // SKILL (level 0 - 100)
+  skill: [
+    { nama: "Volly", level: 95 },
+    { nama: "Mancing",      level: 75 },
+    { nama: "Belanja",    level: 100 },
+  ],
+
+  // LAGU FAVORIT: di Spotify tekan Share > Copy link, lalu tempel di sini
+  // contoh: "https://open.spotify.com/track/xxxxxxxxxxxxxxxxxxxxxx"
+  spotify: "https://open.spotify.com/playlist/2BulpToo2ACSxmcsEuM60w?si=-XbTWlEgQ6q0dubPfh_hmA&utm_source=whatsapp&sci=spotify%3Acard-config%3A53ckUfFUIcJAvaBAkjiKcM",
+
+  // MY MEMORIES: foto: "nama-file.jpg" (kosong = gambar contoh)
+  kenangan: [
+    { foto: "memoris new(1).jpeg", caption: "Memory 1" },
+    { foto: "memoris 1.jpeg", caption: "Memory 2" },
+    { foto: "memoris 2.jpeg", caption: "Memory 3" },
+  ],
+};
+
+/* ===================== KODE (tidak perlu diubah) ===================== */
+const $ = id => document.getElementById(id);
+const P = PROFILE;
+const LOGO = "https://placehold.co/100x100/8054a5/ffffff?text=DM";
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function emptyNote(target, msg) {
+  target.appendChild(el("p", "muted", msg));
+}
+
+/* ---- Home & About ---- */
+function renderProfile() {
+  $("heroName").textContent = P.nama;
+  $("heroRole").textContent = P.role;
+  $("heroDescription").textContent = P.deskripsi;
+  $("logo").src = $("welcomeLogo").src = P.logo || LOGO;
+
+  renderPhotos();
+
+  const about = [["Nama", P.nama], ["Universitas", P.universitas], ["Program Studi", P.prodi],
+                 ["Semester", P.semester], ["Email", P.email], ["Lokasi", P.lokasi]];
+  about.forEach(([label, value]) => {
+    if (!value) return;
+    const box = el("div", "info");
+    box.append(el("label", "", label), el("span", "", value));
+    $("aboutList").appendChild(box);
+  });
+}
+
+/* ---- Foto profil (berganti otomatis) ---- */
+function renderPhotos() {
+  const box = $("profileSlider");
+  const list = [].concat(P.foto).filter(Boolean);
+  if (!list.length) list.push("");
+  list.forEach((src, i) => {
+    const img = el("img", "slide" + (i === 0 ? " active" : ""));
+    img.alt = "Profile photo";
+    img.src = src;
+    img.onerror = () => { img.onerror = null; img.src = "https://placehold.co/400x500/eadcf4/8054a5?text=Foto+" + (i + 1); };
+    box.appendChild(img);
+  });
+  const slides = box.querySelectorAll(".slide");
+  if (slides.length < 2) return;
+  let now = 0;
+  setInterval(() => {
+    slides[now].classList.remove("active");
+    now = (now + 1) % slides.length;
+    slides[now].classList.add("active");
+  }, P.fotoGanti || 3000);
+}
+
+/* ---- Pendidikan ---- */
+function renderEducation() {
+  const t = $("educationList");
+  if (!P.pendidikan.length) return emptyNote(t, "Isi pendidikan di bagian PROFILE.");
+  P.pendidikan.forEach(x => {
+    const item = el("div", "timeline-item");
+    item.append(el("div", "year", x.tahun), el("h3", "", x.nama), el("p", "", x.deskripsi));
+    t.appendChild(item);
+  });
+}
+
+/* ---- Skill ---- */
+function renderSkills() {
+  const t = $("skillsList");
+  if (!P.skill.length) return emptyNote(t, "Isi skill di bagian PROFILE.");
+  P.skill.forEach(s => {
+    const row = el("div", "skill");
+    const top = el("div", "skill-top");
+    top.append(el("span", "", s.nama), el("span", "", s.level + "%"));
+    const bar = el("div", "bar");
+    const fill = document.createElement("i");
+    fill.dataset.level = s.level;
+    bar.appendChild(fill);
+    row.append(top, bar);
+    t.appendChild(row);
+  });
+}
+
+/* ---- Spotify ---- */
+function spotifyEmbed(url) {
+  const m = String(url).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/);
+  return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}` : "";
+}
+
+function renderSpotify() {
+  const box = $("spotifyBox");
+  const src = spotifyEmbed(P.spotify);
+  if (!src) {
+    box.appendChild(el("div", "music-empty", "Tempel link lagu Spotify kamu di bagian PROFILE (spotify) supaya pemutarnya muncul di sini."));
+    return;
+  }
+  const frame = document.createElement("iframe");
+  frame.src = src;
+  frame.title = "Lagu favorit di Spotify";
+  frame.loading = "lazy";
+  frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  box.appendChild(frame);
+}
+
+/* ---- My Memories ---- */
+function renderMemories() {
+  const t = $("memoryList");
+  const colors = ["eadcf4", "f4e1ed", "e6d9f2"];
+  P.kenangan.forEach((k, i) => {
+    const src = k.foto || `https://placehold.co/500x500/${colors[i % 3]}/8054a5?text=${encodeURIComponent(k.caption || "Memory")}`;
+    const box = el("div", "memory");
+    const img = el("img");
+    img.src = src;
+    img.alt = k.caption || "Memory";
+    box.appendChild(img);
+    if (k.caption) box.appendChild(el("span", "", k.caption));
+    box.onclick = () => openViewer(src);
+    t.appendChild(box);
+  });
+}
+
+/* ---- Lightbox ---- */
+function openViewer(src) { $("viewerImage").src = src; $("viewer").classList.add("open"); }
+function closeViewer() { $("viewer").classList.remove("open"); }
+
+/* ---- Tema ---- */
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  $("themeButton").textContent = dark ? "☀" : "☾";
+  try { localStorage.setItem("digitalMeTheme", dark ? "dark" : "light"); } catch (e) {}
+}
+try {
+  if (localStorage.getItem("digitalMeTheme") === "dark") {
+    document.body.classList.add("dark");
+    $("themeButton").textContent = "☀";
+  }
+} catch (e) {}
+
+/* ---- Welcome ---- */
+function enterWebsite() {
+  $("intro").classList.add("hide");
+  try { sessionStorage.setItem("digitalMeEntered", "yes"); } catch (e) {}
+}
+try { if (sessionStorage.getItem("digitalMeEntered") === "yes") $("intro").classList.add("hide"); } catch (e) {}
+
+/* ---- Animasi scroll ---- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("visible");
+    entry.target.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.level + "%");
+    observer.unobserve(entry.target);
+  });
+}, { threshold: .12 });
+
+/* ---- Download CV ---- */
+function downloadCV() {
+  const w = window.open("", "_blank");
+  if (!w) { alert("Izinkan pop-up untuk membuat CV."); return; }
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const block = (title, items) => `<h2>${title}</h2>` + (items.map(x =>
+    `<div class="item"><b>${esc(x.nama)}</b><span>${esc(x.tahun)}</span><p>${esc(x.deskripsi)}</p></div>`).join("") || "<p>-</p>");
+  w.document.write(`<!DOCTYPE html><html><head><title>CV - ${esc(P.nama)}</title>
+  <style>
+    body{font:14px Arial,sans-serif;color:#30213d;margin:40px;line-height:1.6}
+    h1{color:#8054a5}h2{font-size:18px;color:#8054a5;border-bottom:1px solid #ddd;padding-bottom:5px;margin-top:25px}
+    .item{margin:12px 0}.item span{float:right;color:#8054a5}p{margin:3px 0;color:#65566f}
+    @media print{body{margin:20mm}}
+  </style></head><body>
+  <h1>${esc(P.nama)}</h1><p>${esc(P.role)} · ${esc(P.universitas)} · ${esc(P.prodi)}</p>
+  <p>${esc(P.email)} ${esc(P.lokasi)}</p>
+  <h2>About Me</h2><p>${esc(P.deskripsi)}</p>
+  ${block("Education", P.pendidikan)}
+  <h2>Skills</h2><p>${esc(P.skill.map(s => s.nama).join(" • "))}</p>
+  <script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ---- Mulai ---- */
+renderProfile();
+renderEducation();
+renderSkills();
+renderSpotify();
+renderMemories();
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
